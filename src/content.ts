@@ -7,7 +7,7 @@ export const profile = {
     'I am in my final year at Brunel University London, specialising in AI, software engineering and cybersecurity. I build web applications with Python, Java and React, and I am looking for a graduate role starting in 2027.',
   email: 'dilpreetrajput992@gmail.com',
   github: 'https://github.com/dilpreetrajput',
-  linkedin: 'https://www.linkedin.com/in/dilpreet-rajput-7a1350196',
+  linkedin: 'https://www.linkedin.com/in/dilpreet-singh-7a1350196',
 };
 
 // Each word must have eight letters: the lock in the opening scene has eight rings.
