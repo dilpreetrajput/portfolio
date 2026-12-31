@@ -2,7 +2,7 @@
 
 Personal site of Dilpreet Singh, a Computer Science student at Brunel University London specialising in AI, software engineering and cybersecurity. Graduating in 2027.
 
-[LinkedIn](https://www.linkedin.com/in/dilpreet-rajput-7a1350196) | [Email](mailto:dilpreetrajput992@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/dilpreet-singh-7a1350196) | [Email](mailto:dilpreetrajput992@gmail.com)
 
 ## Projects shown
 
