@@ -1,18 +1,17 @@
 import { background, profile, projects, skills } from './content';
 import { Magnetic, Tile, usePageMotion } from './motion';
 import { Opening } from './Opening';
+import dunes from './images/dunes.webp';
+import boardShot from './images/taskflow-board.webp';
+import scrollShot from './images/taskflow-scroll.webp';
 
-/** Small drawings of what each project does. */
+/** Real screenshots where there are some, otherwise a small drawing of what the project does. */
 function Visual({ kind }: { kind: string }) {
   if (kind === 'board') {
     return (
-      <div className="visual board" aria-hidden="true">
-        {[3, 2, 1].map((count, lane) => (
-          <div className="lane" key={lane}>
-            {Array.from({ length: count }, (_, i) => <i key={i} />)}
-          </div>
-        ))}
-        <i className="moving" />
+      <div className="visual shots">
+        <img src={scrollShot} width="1180" height="820" loading="lazy" data-drift="22" alt="TaskFlow's opening page, with 3D blocks moving across three lanes" />
+        <img src={boardShot} width="1180" height="820" loading="lazy" data-drift="-14" alt="The TaskFlow board, with a card being dragged from To do into Doing" />
       </div>
     );
   }
@@ -74,8 +73,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="background" className="section">
-          <span className="light two" data-drift="200" aria-hidden="true" />
+        <section id="background" className="section sand">
           <h2 data-split>Background</h2>
           <div className="bento background">
             <Tile className="tools">
@@ -97,7 +95,7 @@ export default function App() {
         </section>
 
         <section id="contact" className="section contact">
-          <span className="light three" data-drift="120" aria-hidden="true" />
+          <div className="water" aria-hidden="true"><img src={dunes} alt="" loading="lazy" data-drift="40" /></div>
           <h2 data-split>Looking for a graduate in software or security?</h2>
           <Magnetic><a className="button large" href={`mailto:${profile.email}`}>{profile.email}</a></Magnetic>
           <p className="links">

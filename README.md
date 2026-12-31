@@ -18,6 +18,7 @@ React, TypeScript and Vite, with Three.js for the 3D lock, GSAP for scroll anima
 
 - `src/lock.ts` builds the lock. It loads after the text, so the page is readable first.
 - `src/motion.tsx` holds the scroll reveals, parallax, magnetic buttons and tilting tiles.
+- `src/images/dunes.webp` is an original scene, rendered with code for this site.
 - Visitors who ask for reduced motion get a still version with all the same content.
 
 ## Run it locally

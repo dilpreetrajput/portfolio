@@ -44,7 +44,7 @@ function letterStrip(letters: string[]) {
     texture.anisotropy = 8;
     return texture;
   };
-  const map = draw('#8f9c99', '#07100e');
+  const map = draw('#b99a7c', '#1c0b05');
   map.colorSpace = THREE.SRGBColorSpace;
   return { map, depth: draw('#ffffff', '#000000') };
 }
@@ -64,7 +64,7 @@ export function createLock(canvas: HTMLCanvasElement, words: string[]): Lock {
 
   const key = new THREE.DirectionalLight('#fff4e4', 2.4);
   key.position.set(-3, 4, 5);
-  const rim = new THREE.DirectionalLight('#7fe0b8', 2.2);
+  const rim = new THREE.DirectionalLight('#19d3c5', 3.2);
   rim.position.set(4, -3, 2);
   scene.add(key, rim);
 
@@ -75,9 +75,9 @@ export function createLock(canvas: HTMLCanvasElement, words: string[]): Lock {
   lock.add(axle);
   scene.add(lock);
 
-  const steel = new THREE.MeshStandardMaterial({ color: '#a9b5b2', metalness: 1, roughness: 0.24 });
-  const dark = new THREE.MeshStandardMaterial({ color: '#1b2826', metalness: 1, roughness: 0.38 });
-  const jade = new THREE.MeshStandardMaterial({ color: '#8fd3b6', metalness: 0.9, roughness: 0.22, emissive: '#1f6f52', emissiveIntensity: 0.5 });
+  const steel = new THREE.MeshStandardMaterial({ color: '#d2b290', metalness: 1, roughness: 0.24 });
+  const dark = new THREE.MeshStandardMaterial({ color: '#3a2016', metalness: 1, roughness: 0.38 });
+  const turquoise = new THREE.MeshStandardMaterial({ color: '#19d3c5', metalness: 0.9, roughness: 0.22, emissive: '#0b8f86', emissiveIntensity: 0.8 });
 
   const turned = (top: number, bottom: number, height: number, y: number, material: THREE.Material, parent: THREE.Object3D, open = false) => {
     const mesh = new THREE.Mesh(new THREE.CylinderGeometry(top, bottom, height, 96, 1, open), material);
@@ -126,12 +126,12 @@ export function createLock(canvas: HTMLCanvasElement, words: string[]): Lock {
     cap(1.0, 1.0, 0.1, 0.06, steel);
     cap(1.0, 0.94, 0.05, 0.135, dark);
     cap(0.8, 0.8, 0.16, 0.23, dark);
-    cap(0.8, 0.72, 0.05, 0.335, jade);
+    cap(0.8, 0.72, 0.05, 0.335, turquoise);
   }
   // Two rails frame the row you read.
   for (const side of [-1, 1]) {
     const angle = side * STEP * 0.56;
-    const rail = turned(0.016, 0.016, half * 2 + 0.12, 0, jade, axle);
+    const rail = turned(0.016, 0.016, half * 2 + 0.12, 0, turquoise, axle);
     rail.position.set(Math.sin(angle) * 0.985, 0, Math.cos(angle) * 0.985);
   }
 

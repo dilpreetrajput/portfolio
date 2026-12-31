@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { beats, profile } from './content';
 import type { Lock } from './lock';
+import dunes from './images/dunes.webp';
+import dunesPhone from './images/dunes-phone.webp';
 import { Magnetic, calm } from './motion';
 
 const FIRST = 'DILPREET';
@@ -35,6 +37,11 @@ export function Opening() {
         if (i < panels.length - 1) story.to(panel, { autoAlpha: 0, y: -60, duration: 0.35, ease: 'power2.in' }, i * 1.5 + 0.4);
       });
       story.to({}, { duration: 0.4 });
+      gsap.fromTo('.scene img', { scale: 1 }, {
+        scale: 1.28,
+        ease: 'none',
+        scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
+      });
     }, root);
 
     // The 3D code loads after the text, so the page is readable straight away.
@@ -64,6 +71,10 @@ export function Opening() {
   return (
     <section ref={root} className="opening" aria-label="Introduction">
       <div className="stage">
+        <picture className="scene">
+          <source media="(max-width: 48rem) and (orientation: portrait)" srcSet={dunesPhone} />
+          <img src={dunes} alt="" width="1920" height="1200" {...{ fetchpriority: "high" }} />
+        </picture>
         <div className="lock" aria-hidden="true">
           {flat ? <span className="lock-flat">{FIRST}</span> : <canvas ref={canvas} />}
         </div>
