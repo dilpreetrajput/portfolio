@@ -14,7 +14,11 @@ Personal site of Dilpreet Singh, a Computer Science student at Brunel University
 
 ## Tech
 
-React, TypeScript, Vite and plain CSS. The site is responsive and supports light and dark mode.
+React, TypeScript and Vite, with Three.js for the 3D lock, GSAP for scroll animation and Lenis for smooth scrolling.
+
+- `src/lock.ts` builds the lock. It loads after the text, so the page is readable first.
+- `src/motion.tsx` holds the scroll reveals, parallax, magnetic buttons and tilting tiles.
+- Visitors who ask for reduced motion get a still version with all the same content.
 
 ## Run it locally
 

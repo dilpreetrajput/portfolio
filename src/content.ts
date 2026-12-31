@@ -10,9 +10,16 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/dilpreet-rajput-7a1350196',
 };
 
+// Each word must have eight letters: the lock in the opening scene has eight rings.
+export const beats = [
+  { word: 'SOFTWARE', title: 'Software', text: 'Web applications in Python, Java and React, from the interface through to deployment.' },
+  { word: 'SECURITY', title: 'Security', text: 'Authentication, role-based access control and encryption.' },
+];
+
 export const projects = [
   {
     name: 'SDG Collaboration Platform',
+    visual: 'gallery',
     role: 'Lead front-end developer',
     dates: 'Sep to Dec 2025',
     summary:
@@ -21,6 +28,7 @@ export const projects = [
   },
   {
     name: 'TaskFlow',
+    visual: 'board',
     role: 'Full-stack developer',
     dates: 'Jun to Jul 2025',
     summary:
@@ -29,6 +37,7 @@ export const projects = [
   },
   {
     name: 'Restaurant Digital Menu',
+    visual: 'menu',
     role: 'Lead developer',
     dates: 'Dec 2024 to Feb 2025',
     summary:
