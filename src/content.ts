@@ -16,7 +16,17 @@ export const beats = [
   { word: 'SECURITY', title: 'Security', text: 'Authentication, role-based access control and encryption.' },
 ];
 
-export const projects = [
+export interface Project {
+  name: string;
+  visual: string;
+  role: string;
+  dates: string;
+  summary: string;
+  stack: string[];
+  links?: { label: string; url: string }[];
+}
+
+export const projects: Project[] = [
   {
     name: 'SDG Collaboration Platform',
     visual: 'gallery',
@@ -30,10 +40,14 @@ export const projects = [
     name: 'TaskFlow',
     visual: 'board',
     role: 'Full-stack developer',
-    dates: 'Jun to Jul 2025',
+    dates: 'December 2026',
     summary:
-      'A secure task manager with JWT authentication, encryption and a drag-and-drop interface. It runs in Docker and deploys to Render through GitHub Actions.',
-    stack: ['Python', 'Flask', 'SQLite', 'Docker', 'GitHub Actions'],
+      'A secure task board with 3D drag and drop, JWT authentication and encrypted task text. It runs in Docker on Render, with tests in GitHub Actions.',
+    stack: ['React', 'TypeScript', 'Three.js', 'Python', 'Flask', 'SQLite', 'Docker'],
+    links: [
+      { label: 'Open TaskFlow', url: 'https://taskflow-thm7.onrender.com' },
+      { label: 'See the code', url: 'https://github.com/dilpreetrajput/taskflow' },
+    ],
   },
   {
     name: 'Restaurant Digital Menu',

@@ -98,6 +98,8 @@ a { color: inherit; text-underline-offset: 0.3em; text-decoration-thickness: 1px
 .tile:hover::after { opacity: 1; }
 .words { margin-top: auto; display: grid; gap: 0.5rem; }
 .meta { color: var(--muted); font-size: 0.9375rem; }
+.tile-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 0.4rem; }
+.tile-links a { color: var(--jade); font-weight: 600; padding: 0.35rem 0; }
 dl { display: grid; }
 dl > div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid var(--line); }
 dl > div:last-child { border: 0; }

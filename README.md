@@ -9,7 +9,7 @@ Personal site of Dilpreet Singh, a Computer Science student at Brunel University
 | Project | What it is | Built with |
 | --- | --- | --- |
 | SDG Collaboration Platform | Accessible web platform for youth-led organisations | React, CSS Grid |
-| TaskFlow | Secure task manager with JWT authentication | Python, Flask, SQLite, Docker |
+| [TaskFlow](https://github.com/dilpreetrajput/taskflow) | Secure task board with 3D drag and drop ([live](https://taskflow-thm7.onrender.com)) | React, TypeScript, Three.js, Flask, Docker |
 | Restaurant Digital Menu | Desktop menu and stock management app | Java, JavaFX |
 
 ## Tech

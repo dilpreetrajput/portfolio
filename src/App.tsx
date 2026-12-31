@@ -63,6 +63,11 @@ export default function App() {
                   <p className="meta">{p.role}, {p.dates}</p>
                   <p>{p.summary}</p>
                   <p className="meta">{p.stack.join(', ')}</p>
+                  {p.links && (
+                    <p className="tile-links">
+                      {p.links.map((l) => <a key={l.url} href={l.url}>{l.label}</a>)}
+                    </p>
+                  )}
                 </div>
               </Tile>
             ))}
