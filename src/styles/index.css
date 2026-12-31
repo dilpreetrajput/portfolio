@@ -1,155 +1,96 @@
-@import './fonts.css';
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 :root {
-  --background: 213 45% 67%;
-  --foreground: 0 0% 100%;
-  --card: 213 45% 62%;
-  --card-foreground: 0 0% 100%;
-  --primary: 0 0% 100%;
-  --primary-foreground: 213 45% 67%;
-  --secondary: 213 45% 72%;
-  --secondary-foreground: 0 0% 100%;
-  --muted: 213 35% 60%;
-  --muted-foreground: 0 0% 100% / 0.7;
-  --accent: 213 45% 72%;
-  --accent-foreground: 0 0% 100%;
-  --destructive: 0 84.2% 60.2%;
-  --border: 0 0% 100% / 0.2;
-  --input: 0 0% 100% / 0.2;
-  --ring: 0 0% 100% / 0.3;
-  --radius: 9999px;
-  --glass-bg: rgba(255, 255, 255, 0.12);
-  --glass-border: rgba(255, 255, 255, 0.25);
-  --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
-  --glass-blur: 16px;
+  --bg: #ffffff;
+  --text: #17202b;
+  --muted: #566273;
+  --line: #d9dfe7;
+  --accent: #1d4f91;
+  --on-accent: #ffffff;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11171f;
+    --text: #e6ebf1;
+    --muted: #9ba8b8;
+    --line: #2b3643;
+    --accent: #8db8ef;
+    --on-accent: #11171f;
+  }
 }
 
-html,
+* { box-sizing: border-box; margin: 0; }
+
+html { scroll-behavior: smooth; }
+
 body {
-  width: 100%;
-  height: 100%;
-  background-color: #000000;
-  color: #ffffff;
-  font-family: 'Barlow', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 'IBM Plex Sans', system-ui, sans-serif;
 }
 
-#root {
-  width: 100%;
-  min-height: 100vh;
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.page { max-width: 60rem; margin: 0 auto; padding: 0 1.5rem; }
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem 0;
+}
+.top a { color: var(--text); text-decoration: none; }
+.top a:hover { color: var(--accent); }
+.name { font-weight: 600; }
+nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+
+.intro { padding: 5rem 0; max-width: 44rem; }
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-bottom: 1.25rem;
+}
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
+.button {
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 0.6rem 1.25rem;
+  border-radius: 4px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.button:hover { text-decoration: underline; }
+
+.section {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: 1.5rem 2rem;
+  padding: 3rem 0;
+  border-top: 1px solid var(--line);
+}
+h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
+h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+.entry + .entry { margin-top: 2.25rem; }
+.meta, .stack { color: var(--muted); font-size: 0.9375rem; }
+.meta { margin-bottom: 0.5rem; }
+.stack { margin-top: 0.5rem; }
+
+.skills > div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; }
+.skills > div + div { margin-top: 0.75rem; }
+dt { font-weight: 500; }
+dd { color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); padding: 1.5rem 0 3rem; color: var(--muted); font-size: 0.9375rem; }
+
+@media (max-width: 40rem) {
+  .intro { padding: 3rem 0; }
+  .section { grid-template-columns: 1fr; padding: 2.25rem 0; }
 }
 
-/* Liquid Glass Effects */
-@layer components {
-  .liquid-glass {
-    background: rgba(255, 255, 255, 0.01);
-    background-blend-mode: luminosity;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    border: none;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .liquid-glass::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1.4px;
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.45) 0%,
-      rgba(255, 255, 255, 0.15) 20%,
-      rgba(255, 255, 255, 0) 40%,
-      rgba(255, 255, 255, 0) 60%,
-      rgba(255, 255, 255, 0.15) 80%,
-      rgba(255, 255, 255, 0.45) 100%
-    );
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-
-  .liquid-glass-strong {
-    background: rgba(255, 255, 255, 0.01);
-    background-blend-mode: luminosity;
-    backdrop-filter: blur(50px);
-    -webkit-backdrop-filter: blur(50px);
-    border: none;
-    box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.05),
-      inset 0 1px 1px rgba(255, 255, 255, 0.15);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .liquid-glass-strong::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1.4px;
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.5) 0%,
-      rgba(255, 255, 255, 0.2) 20%,
-      rgba(255, 255, 255, 0) 40%,
-      rgba(255, 255, 255, 0) 60%,
-      rgba(255, 255, 255, 0.2) 80%,
-      rgba(255, 255, 255, 0.5) 100%
-    );
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-}
-
-/* Animations */
-@keyframes blur-in {
-  from {
-    filter: blur(10px);
-    opacity: 0;
-  }
-  to {
-    filter: blur(0px);
-    opacity: 1;
-  }
-}
-
-/* Click Glow Effect */
-@keyframes glow-expand {
-  0% {
-    width: 20px;
-    height: 20px;
-    opacity: 1;
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.4);
-  }
-  100% {
-    width: 200px;
-    height: 200px;
-    opacity: 0;
-    box-shadow: 0 0 60px rgba(255, 255, 255, 0), 0 0 100px rgba(255, 255, 255, 0);
-  }
-}
-
-.glow-effect {
-  position: fixed;
-  pointer-events: none;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  transform: translate(-50%, -50%);
-  animation: glow-expand 0.8s ease-out forwards;
-  z-index: 9999;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
